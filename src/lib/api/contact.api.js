@@ -2,7 +2,10 @@ import { axios_instance } from '../axios/axios-instance';
 
 export const createContactAPI = async ({ data }) => {
   try {
-    const response = await axios_instance.post('/create-contact', data);
+    const response = await axios_instance.post(
+      '/api/v1/blogs-mela/create-contact',
+      data
+    );
     return response.data.data;
   } catch (error) {
     console.error('API error details:', error.response?.data);
@@ -11,6 +14,6 @@ export const createContactAPI = async ({ data }) => {
 };
 
 export const getAllContactMessageAPI = async () => {
-  const response = await axios_instance.get('/show-contact');
+  const response = await axios_instance.get('/api/v1/blogs-mela/show-contact');
   return response.data;
 };

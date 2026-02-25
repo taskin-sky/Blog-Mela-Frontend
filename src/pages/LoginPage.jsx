@@ -457,11 +457,17 @@ const LoginPage = () => {
           {/* Terms */}
           <p className="text-center text-gray-500 text-sm mt-8">
             By signing in, you agree to our{' '}
-            <Link to="/terms" className="text-blue-600 hover:underline">
+            <Link
+              to="/api/v1/blogs-mela/terms"
+              className="text-blue-600 hover:underline"
+            >
               Terms of Service
             </Link>{' '}
             and{' '}
-            <Link to="/privacy" className="text-blue-600 hover:underline">
+            <Link
+              to="/api/v1/blogs-mela/privacy"
+              className="text-blue-600 hover:underline"
+            >
               Privacy Policy
             </Link>
           </p>
