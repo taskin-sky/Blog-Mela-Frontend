@@ -36,22 +36,24 @@ export const BlogCard = ({ blog, viewMode = 'grid' }) => {
   const queryClient = useQueryClient();
 
   const deleteBlog = useMutation({
-    mutationFn: (blogId) => deleteBlogAPI({blogId}),
+    mutationFn: (blogId) => deleteBlogAPI({ blogId }),
     onSuccess: (response) => {
-      if(response.status === 200){
-        toast.success("Blog Deleted successfully");
-        queryClient.invalidateQueries({queryKey: ['blogs']});
+      if (response.status === 200) {
+        toast.success('Blog Deleted successfully');
+        queryClient.invalidateQueries({ queryKey: ['blogs'] });
       }
     },
   });
-  
+
   const handleDelete = (blogId) => {
-    const confirmation = confirm(`Are you sure you want to delete this blog? This action cannot be undone.\n\nBlog title: ${blog?.title}`);
-    
-    if(confirmation){
+    const confirmation = confirm(
+      `Are you sure you want to delete this blog? This action cannot be undone.\n\nBlog title: ${blog?.title}`
+    );
+
+    if (confirmation) {
       deleteBlog.mutate(blogId);
     }
-  }
+  };
 
   // List View
   if (viewMode === 'list') {
@@ -289,7 +291,7 @@ export const BlogCard = ({ blog, viewMode = 'grid' }) => {
         {/* Action Buttons */}
         <div className="flex gap-3">
           <a
-            href={`/blogs/${blog._id}`}
+            href={`/api/v1/blogs-mela/blogs/${blog._id}`}
             className="group/btn flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 
                      bg-gradient-to-r from-blue-600 to-indigo-600 
                      text-white font-semibold text-sm rounded-xl
@@ -318,7 +320,10 @@ export const BlogCard = ({ blog, viewMode = 'grid' }) => {
                   <Edit size={14} />
                   Edit Post
                 </button>
-                <button onClick={() => handleDelete(`${blog._id}`)} className="w-full px-4 py-2 text-left hover:bg-red-50 text-red-600 flex items-center gap-2 text-sm">
+                <button
+                  onClick={() => handleDelete(`${blog._id}`)}
+                  className="w-full px-4 py-2 text-left hover:bg-red-50 text-red-600 flex items-center gap-2 text-sm"
+                >
                   <Trash2 size={14} />
                   Delete Post
                 </button>
